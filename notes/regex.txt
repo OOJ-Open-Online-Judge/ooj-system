@@ -1,0 +1,17 @@
+\w alphanumerical
+\d digits
+\s spaces
+
+\W NOT alphanumerical
+\D NOT a digit
+\S NOT an space
+
+. one character
+* zero or more characters
++ at least one character
+? one or zero characters
+
+expression{x} matches only if expression occurred x times 
+expression{l,r} matches only if expression occurred from l to r times
+
+[A-Za-z\s]*

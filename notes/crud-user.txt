@@ -1,0 +1,22 @@
+1. CRUD de usuários;
+    * Criar conta;
+    * Validar e-mail;
+    * Desativar conta;
+2. CRUD de problemas;
+3. CRUD de submissões;
+4. CRUD de editoriais;
+
+
+Usuário registra:
+    1. E-mail;
+    2. Senha;
+    3. Nome;
+    4. Universidade;
+    5. País;
+    6. Username;
+    
+App checa se o e-mail é temporário. Se for, bad request;
+App cria entrada no banco com email_verified = false;
+E-mail é enviado para fila de processamento;
+Worker pega e-mail e envia ele para o destinatário, se dá erro, envia para DLQ;
+Usuário clica no link que faz um request para /activate/<code>, o backend verifica o código no banco
