@@ -1,5 +1,0 @@
-services:
-  db:
-    image: postgres:alpine3.25
-    container_name: postgres
-    

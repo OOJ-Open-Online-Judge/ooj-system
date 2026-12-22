@@ -1,0 +1,4 @@
+postgres:
+  url: "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable"
+register:
+  

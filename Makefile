@@ -10,3 +10,7 @@ migrate-up:
 .PHONY: migrate-down
 migrate-down:
 	migrate -path $(MIGRATIONS_FOLDER) -database $$OOJ_PG_URL -verbose down
+
+.PHONY: migrate-create
+migrate-create:
+	migrate -verbose create -ext sql -dir $(MIGRATIONS_FOLDER) $(name)
