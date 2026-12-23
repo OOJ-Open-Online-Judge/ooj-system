@@ -17,9 +17,6 @@ func NewContestantPgGateway(pool *pgxpool.Pool) *ContestantRepository {
 }
 
 func (c *ContestantRepository) Create(ctx context.Context, co *Contestant) error {
-	if err := co.Validate(); err != nil {
-		return err
-	}
 	sql := `
 		INSERT INTO contestant (handle, email, password, name, country, university, city)
 		VALUES ($1, $2, $3, $4, $5, $6, $7)
