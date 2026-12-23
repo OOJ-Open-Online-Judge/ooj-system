@@ -1,30 +1,25 @@
 package main
 
 import (
+	"context"
 	"log"
-	"net/http"
+	"time"
 
-	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func main() {
 
-	// pgClient, err := pgx.Connect(context.Background(), "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable")
-	// if err != nil {
-	// 	fmt.Println(err)
-	// }
-
-	// contestantPgGateway := pg.NewContestantPgGateway(pgClient)
-
-	r := gin.Default()
-
-	r.GET("/ping", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{
-			"message": "pong",
-		})
-	})
-
-	if err := r.Run(); err != nil {
-		log.Fatalf("failed to run server: %v", err)
+	pool, err := pgxpool.New(context.Background(), "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable")
+	if err != nil {
+		log.Fatal("Error while creating connection pool")
 	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
+	defer cancel()
+
+	if err := pool.Ping(ctx); err != nil {
+		log.Fatal("Unable to ping the database on start")
+	}
+
 }
