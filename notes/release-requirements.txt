@@ -1,0 +1,3 @@
+1. A user creates a tag on github;
+2. A pipeline is trigged;
+3. It pushes a new image to the docker repo on my machine;

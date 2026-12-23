@@ -2,7 +2,10 @@ package contestant
 
 import (
 	"fmt"
-	"reflect"
+	"ooj-system/internal/validation"
+
+	"github.com/go-ozzo/ozzo-validation/is"
+	ozzo "github.com/go-ozzo/ozzo-validation/v4"
 )
 
 type Contestant struct {
@@ -25,14 +28,52 @@ type Contestant struct {
 
 // being careful when logging the user password
 func (c *Contestant) String() string {
-	s, v := "", reflect.ValueOf(c)
-	for i := 0; i < v.NumField(); i += 1 {
-		field := v.Type().Field(i).Name
-		value := v.Field(i).Interface()
-		if field == "Password" {
-			continue
+	tryDeref := func(ptr *string) string {
+		if ptr == nil {
+			return "<nil>"
 		}
-		s += fmt.Sprintf("%s: %v", field, value)
+		return *ptr
 	}
-	return fmt.Sprintf("Contestant{%s}", s)
+	return fmt.Sprintf(
+		"{%v, %v, %v, %v, %v, %v, %v, %v}",
+		c.Handle,
+		c.Email,
+		c.Name,
+		tryDeref(c.Country),
+		tryDeref(c.City),
+		tryDeref(c.University),
+		c.Rating,
+		c.EmailVerified,
+	)
+}
+
+func (c *Contestant) Validate() error {
+	return ozzo.ValidateStruct(c,
+		ozzo.Field(&c.Handle, ozzo.RuneLength(3, 32), is.PrintableASCII),
+		ozzo.Field(&c.Email, ozzo.RuneLength(1, 255), is.Email),
+		ozzo.Field(&c.Password, ozzo.RuneLength(8, 32), is.PrintableASCII, validation.ValidPassword),
+		ozzo.Field(&c.Name, ozzo.RuneLength(1, 255), validation.ValidName),
+		ozzo.Field(&c.Country, ozzo.RuneLength(1, 255), is.CountryCode3),
+		ozzo.Field(&c.City, ozzo.RuneLength(1, 255), validation.ValidName),
+		ozzo.Field(&c.University, ozzo.RuneLength(1, 255), validation.ValidName),
+	)
+}
+
+func New(handle, email, password, name string, country, city, university *string) (*Contestant, error) {
+	contestant := Contestant{
+		handle,
+		email,
+		password,
+		name,
+		country,
+		city,
+		university,
+		1500,
+		false,
+	}
+	err := contestant.Validate()
+	if err != nil {
+		return nil, err
+	}
+	return &contestant, nil
 }

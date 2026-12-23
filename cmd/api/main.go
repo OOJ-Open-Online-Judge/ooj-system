@@ -1,24 +1,20 @@
 package main
 
 import (
-	"context"
-	"fmt"
 	"log"
 	"net/http"
-	"ooj-system/gateways/pg"
 
 	"github.com/gin-gonic/gin"
-	"github.com/jackc/pgx/v5"
 )
 
 func main() {
 
-	pgClient, err := pgx.Connect(context.Background(), "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable")
-	if err != nil {
-		fmt.Println(err)
-	}
+	// pgClient, err := pgx.Connect(context.Background(), "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable")
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
 
-	contestantPgGateway := pg.NewContestantPgGateway(pgClient)
+	// contestantPgGateway := pg.NewContestantPgGateway(pgClient)
 
 	r := gin.Default()
 
