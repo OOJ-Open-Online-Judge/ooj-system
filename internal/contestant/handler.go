@@ -22,7 +22,7 @@ func NewContestantHandler(ginGroup *gin.RouterGroup, service IContestantService)
 }
 
 func (c *ContestantHandler) RegisterRoutes() {
-	c.ginGroup.POST("/", c.Create)
+	c.ginGroup.POST("", c.Create)
 }
 
 func (c *ContestantHandler) Create(ctx *gin.Context) {
