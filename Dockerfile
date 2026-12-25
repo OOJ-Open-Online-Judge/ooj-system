@@ -1,12 +1,11 @@
-FROM alpine:latest
+FROM golang:1.27
 
-RUN apk update
-RUN apk add --no-cache go=1.27.4-r0
+WORKDIR /usr/src/app
 
-COPY . /app
+COPY go.mod go.sum ./
+RUN go mod download
 
-WORKDIR /app
+COPY . .
+RUN go build -v -o /usr/local/bin ./...
 
-RUN go build ./...
-
-ENTRYPOINT [ "./api" ]
+CMD [ "api" ]
