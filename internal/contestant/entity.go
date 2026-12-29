@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"ooj-system/internal/validation"
 
-	"github.com/go-ozzo/ozzo-validation/is"
 	ozzo "github.com/go-ozzo/ozzo-validation/v4"
+	"github.com/go-ozzo/ozzo-validation/v4/is"
 )
 
 type Contestant struct {

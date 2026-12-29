@@ -1,27 +1,28 @@
-package main
+package cmd
 
 import (
 	"context"
-	"log"
+	"errors"
 	"ooj-system/internal/contestant"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/spf13/cobra"
 )
 
-func main() {
+func WebServer(cmd *cobra.Command, args []string) error {
 
 	pool, err := pgxpool.New(context.Background(), "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable")
 	if err != nil {
-		log.Fatal("Error while creating connection pool")
+		return errors.New("Error while creating connection pool")
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
 	defer cancel()
 
 	if err := pool.Ping(ctx); err != nil {
-		log.Fatal("Unable to ping the database on start")
+		return errors.New("Unable to ping the database on start")
 	}
 
 	router := gin.Default()
@@ -40,5 +41,6 @@ func main() {
 	contestantHandler.RegisterRoutes()
 
 	router.Run(":8080")
+	return nil
 
 }

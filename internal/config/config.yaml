@@ -1,4 +1,9 @@
+webserver:
+  port: "8080"
+  loglevel: "info"
+# worker:
+# migrate:
 postgres:
   url: "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable"
-register:
-  
+valkey:
+  url: "TODO"
