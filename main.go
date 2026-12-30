@@ -21,18 +21,8 @@ func main() {
 
 	root := &cobra.Command{Use: "ooj"}
 	root.AddCommand(
-		&cobra.Command{
-			Use:   "webserver",
-			Short: "Starts the webserver",
-			RunE: func(_ *cobra.Command, _ []string) error {
-				return cmd.WebServer(cfg, logger)
-			},
-		},
-		&cobra.Command{
-			Use:   "migrate",
-			Short: "Updates the database tables with the files inside migrations dir",
-			RunE:  cmd.Migrate,
-		},
+		newWebServerCommand(cfg, logger),
+		newMigrateCommand(cfg, logger),
 		&cobra.Command{
 			Use:   "worker",
 			Short: "Starts the worker",
@@ -45,4 +35,37 @@ func main() {
 		os.Exit(1)
 	}
 
+}
+
+func newWebServerCommand(cfg *config.Root, logger *slog.Logger) *cobra.Command {
+	return &cobra.Command{
+		Use:   "webserver",
+		Short: "Starts the webserver",
+		RunE: func(_ *cobra.Command, _ []string) error {
+			return cmd.WebServer(cfg, logger)
+		},
+	}
+}
+
+func newMigrateCommand(cfg *config.Root, logger *slog.Logger) *cobra.Command {
+	c := &cobra.Command{Use: "migrate"}
+	c.AddCommand(
+		&cobra.Command{
+			Use:   "up",
+			Short: "Constructs the db schema",
+			Long:  "Constructs the db schema by running the .sql files with suffix 'up' inside the migrations folder",
+			RunE: func(_ *cobra.Command, _ []string) error {
+				return cmd.RunMigrations(cfg, cmd.Up)
+			},
+		},
+		&cobra.Command{
+			Use:   "down",
+			Short: "Destroys the db schema",
+			Long:  "Destroys the db schema by running the .sql files with suffix 'down' inside the migrations folder",
+			RunE: func(_ *cobra.Command, _ []string) error {
+				return cmd.RunMigrations(cfg, cmd.Down)
+			},
+		},
+	)
+	return c
 }
