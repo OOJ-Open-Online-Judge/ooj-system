@@ -1,5 +1,7 @@
 package config
 
+import "time"
+
 type Root struct {
 	Postgres  Postgres  `mapstructure:"postgres"`
 	Valkey    Valkey    `mapstructure:"valkey"`
@@ -7,7 +9,8 @@ type Root struct {
 }
 
 type Postgres struct {
-	Url string `mapstructure:"url"`
+	Url     string        `mapstructure:"url"`
+	Timeout time.Duration `mapstructure:"timeout"`
 }
 
 type Valkey struct {

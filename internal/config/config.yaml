@@ -1,9 +1,8 @@
 webserver:
   port: "8080"
   loglevel: "info"
-# worker:
-# migrate:
 postgres:
   url: "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable"
+  timeout: "1s"
 valkey:
   url: "TODO"

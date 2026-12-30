@@ -3,22 +3,22 @@ package cmd
 import (
 	"context"
 	"errors"
+	"log/slog"
+	"ooj-system/internal/config"
 	"ooj-system/internal/contestant"
-	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/spf13/cobra"
 )
 
-func WebServer(cmd *cobra.Command, args []string) error {
+func WebServer(cfg *config.Root, logger *slog.Logger) error {
 
-	pool, err := pgxpool.New(context.Background(), "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable")
+	pool, err := pgxpool.New(context.Background(), cfg.Postgres.Url)
 	if err != nil {
 		return errors.New("Error while creating connection pool")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), cfg.Postgres.Timeout)
 	defer cancel()
 
 	if err := pool.Ping(ctx); err != nil {
@@ -40,7 +40,7 @@ func WebServer(cmd *cobra.Command, args []string) error {
 	// registering routes
 	contestantHandler.RegisterRoutes()
 
-	router.Run(":8080")
+	router.Run(":" + cfg.WebServer.Port)
 	return nil
 
 }
