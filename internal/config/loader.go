@@ -10,7 +10,7 @@ func Load() (*Root, error) {
 
 	v := viper.New()
 	v.SetConfigName("config")
-	v.AddConfigPath("./internal/config")
+	v.AddConfigPath(".")
 	v.SetEnvPrefix("ooj")
 	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 	v.AutomaticEnv()

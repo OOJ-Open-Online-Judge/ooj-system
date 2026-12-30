@@ -1,19 +1,23 @@
 package cmd
 
 import (
+	"log/slog"
 	"ooj-system/internal/config"
 
 	migrate "github.com/golang-migrate/migrate/v4"
-	_ "github.com/golang-migrate/migrate/v4/database/pgx/v5"
+	_ "github.com/golang-migrate/migrate/v4/database/postgres"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 )
 
-func RunMigrations(cfg *config.Root, upDownFn func(*migrate.Migrate) error) error {
+func RunMigrations(cfg *config.Root, logger *slog.Logger, upDownFn func(*migrate.Migrate) error) error {
+	logger.Debug("RunMigrations fn starts")
+	logger.Debug("Creating migrate cli", "url", cfg.Postgres.Url)
 	cli, err := migrate.New("file://migrations", cfg.Postgres.Url)
 	if err != nil {
 		return err
 	}
 	defer cli.Close()
+	logger.Debug("RunMigrations fn ends")
 	return upDownFn(cli)
 }
 

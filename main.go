@@ -11,7 +11,9 @@ import (
 
 func main() {
 
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		Level: slog.LevelDebug,
+	}))
 
 	cfg, err := config.Load()
 	if err != nil {
@@ -41,29 +43,35 @@ func newWebServerCommand(cfg *config.Root, logger *slog.Logger) *cobra.Command {
 	return &cobra.Command{
 		Use:   "webserver",
 		Short: "Starts the webserver",
-		RunE: func(_ *cobra.Command, _ []string) error {
-			return cmd.WebServer(cfg, logger)
+		Run: func(_ *cobra.Command, _ []string) {
+			if err := cmd.WebServer(cfg, logger); err != nil {
+				logger.Error("Failed to run the webserver", "error", err.Error())
+			}
 		},
 	}
 }
 
 func newMigrateCommand(cfg *config.Root, logger *slog.Logger) *cobra.Command {
-	c := &cobra.Command{Use: "migrate"}
+	c := &cobra.Command{Use: "migrate", Short: "Runs the migrations inside the 'migrations' folder"}
 	c.AddCommand(
 		&cobra.Command{
 			Use:   "up",
 			Short: "Constructs the db schema",
 			Long:  "Constructs the db schema by running the .sql files with suffix 'up' inside the migrations folder",
-			RunE: func(_ *cobra.Command, _ []string) error {
-				return cmd.RunMigrations(cfg, cmd.Up)
+			Run: func(_ *cobra.Command, _ []string) {
+				if err := cmd.RunMigrations(cfg, logger, cmd.Up); err != nil {
+					logger.Error("Failed to migrate up", "error", err.Error())
+				}
 			},
 		},
 		&cobra.Command{
 			Use:   "down",
 			Short: "Destroys the db schema",
 			Long:  "Destroys the db schema by running the .sql files with suffix 'down' inside the migrations folder",
-			RunE: func(_ *cobra.Command, _ []string) error {
-				return cmd.RunMigrations(cfg, cmd.Down)
+			Run: func(_ *cobra.Command, _ []string) {
+				if err := cmd.RunMigrations(cfg, logger, cmd.Down); err != nil {
+					logger.Error("Failed to migrate down", "error", err.Error())
+				}
 			},
 		},
 	)

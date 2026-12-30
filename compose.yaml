@@ -1,22 +1,32 @@
 services:
+
   postgres:
     image: postgres:latest
     environment:
       POSTGRES_PASSWORD: "${OOJ_POSTGRES_PASSWORD}"
       POSTGRES_USER: "${OOJ_POSTGRES_USER}"
       POSTGRES_DB: "${OOJ_POSTGRES_DB}"
-    # healthcheck:
-    #   test: ["CMD-SHELL", ""]
-    #   interval: 10s
-    #   timeout: 5s
-    #   retries: 5
-    #   start_period: 30s
-  # migrate:
+      POSTGRES_URL: "${OOJ_POSTGRES_URL}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username=${OOJ_POSTGRES_USER} --dbname=${OOJ_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  migrate:
+    build: .
+    command: ["migrate", "up"]
+    environment:
+      OOJ_POSTGRES_URL: "${OOJ_POSTGRES_URL}"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   # ooj:
   #   build: .
   #   environment:
-  #     OOJ_POSTGRES_URL: "postgresql://${OOJ_POSTGRES_USER}:${OOJ_POSTGRES_PASSWORD}@postgres:5432/${OOJ_POSTGRES_DB}?sslmode=disable"
+  #     OOJ_POSTGRES_URL: "${OOJ_POSTGRES_URL}"
   #   depends_on:
   #     postgres:
   #       condition: service_healthy
