@@ -15,8 +15,20 @@ Usuário registra:
     5. País;
     6. Username;
     
-App checa se o e-mail é temporário. Se for, bad request;
-App cria entrada no banco com email_verified = false;
-E-mail é enviado para fila de processamento;
-Worker pega e-mail e envia ele para o destinatário, se dá erro, envia para DLQ;
-Usuário clica no link que faz um request para /activate/<code>, o backend verifica o código no banco
+1. App cria entrada no banco com email_verified = false;
+2. Código uuid é criado no valkey (activation_code@<contestant_handle> --> <uuid>) com TTL de 02h00;
+3. E-mail é enviado para fila de processamento;
+{
+    "operation": "send_email",
+    "data": {
+    	"to": <contestant_email>
+    	"title": "Welcome to the Open Online Judge!"
+    	"body": tbd
+    },
+    
+}
+4. Worker pega e-mail e envia ele para o destinatário, se dá erro, envia para DLQ;
+5. Usuário clica no link que faz um request para /activate/<code>, o backend verifica o código no valkey;
+
+Caso o código expire do valkey:
+

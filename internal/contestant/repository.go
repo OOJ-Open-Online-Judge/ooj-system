@@ -8,15 +8,15 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-type ContestantRepository struct {
+type ContestantPostgresGateway struct {
 	pool *pgxpool.Pool
 }
 
-func NewContestantRepository(pool *pgxpool.Pool) *ContestantRepository {
-	return &ContestantRepository{pool}
+func NewContestantPostgresGateway(pool *pgxpool.Pool) *ContestantPostgresGateway {
+	return &ContestantPostgresGateway{pool}
 }
 
-func (c *ContestantRepository) Create(ctx context.Context, co *Contestant) error {
+func (c *ContestantPostgresGateway) Create(ctx context.Context, co *Contestant) error {
 	sql := `
 		INSERT INTO contestant (handle, email, password, name, country, university, city)
 		VALUES ($1, $2, $3, $4, $5, $6, $7)

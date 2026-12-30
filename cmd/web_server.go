@@ -28,11 +28,11 @@ func WebServer(cfg *config.Root, logger *slog.Logger) error {
 	router := gin.Default()
 	contestantGroup := router.Group("/contestant")
 
-	// repositories
-	contestantRepository := contestant.NewContestantRepository(pool)
+	// gateways
+	contestantPostgresGateway := contestant.NewContestantPostgresGateway(pool)
 
 	// services
-	contestantService := contestant.NewContestantService(contestantRepository)
+	contestantService := contestant.NewContestantService(contestantPostgresGateway)
 
 	// handlers
 	contestantHandler := contestant.NewContestantHandler(contestantGroup, contestantService)
