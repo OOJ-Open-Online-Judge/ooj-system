@@ -1,8 +1,13 @@
 webserver:
   port: "8080"
-  loglevel: "info"
+  loglevel: "debug"
 postgres:
-  url: "postgres://postgres:mysecretpassword@localhost:5432/postgres?sslmode=disable"
+  host: "localhost"
+  port: "5432"
+  user: "root"
+  password: "mystrongpass"
+  database: "ooj"
   timeout: "1s"
 valkey:
-  url: "TODO"
+  host: "localhost"
+  port: "6379"

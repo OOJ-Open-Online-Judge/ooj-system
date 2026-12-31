@@ -22,13 +22,12 @@ Usuário registra:
     "operation": "send_email",
     "data": {
     	"to": <contestant_email>
-    	"title": "Welcome to the Open Online Judge!"
+    	"subject": "Welcome to the Open Online Judge!"
     	"body": tbd
     },
     
 }
 4. Worker pega e-mail e envia ele para o destinatário, se dá erro, envia para DLQ;
-5. Usuário clica no link que faz um request para /activate/<code>, o backend verifica o código no valkey;
 
-Caso o código expire do valkey:
+Caso feliz:
 

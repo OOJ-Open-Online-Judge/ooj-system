@@ -11,8 +11,8 @@ import (
 
 func RunMigrations(cfg *config.Root, logger *slog.Logger, upDownFn func(*migrate.Migrate) error) error {
 	logger.Debug("RunMigrations fn starts")
-	logger.Debug("Creating migrate cli", "url", cfg.Postgres.Url)
-	cli, err := migrate.New("file://migrations", cfg.Postgres.Url)
+	logger.Debug("Creating migrate cli", "url", cfg.Postgres.GetURL())
+	cli, err := migrate.New("file://migrations", cfg.Postgres.GetURL())
 	if err != nil {
 		return err
 	}
